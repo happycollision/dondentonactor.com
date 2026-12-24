@@ -1179,7 +1179,6 @@ blockquote {
 
 .credits td {
 	padding: 10px 16px 10px 0;
-	border-bottom: 1px solid var(--blue-line);
 	vertical-align: top;
 }
 
@@ -1722,12 +1721,10 @@ blockquote {
 
 	.credits tr {
 		padding: 12px 0;
-		border-bottom: 1px solid var(--blue-line);
 	}
 
 	.credits td {
 		padding: 0;
-		border: 0;
 	}
 
 	.credits td:first-child {
@@ -1872,7 +1869,6 @@ blockquote {
 
 	.credits td {
 		padding: 2.5pt 8pt 2.5pt 0;
-		border-bottom: 0;
 		white-space: nowrap;
 	}
 
