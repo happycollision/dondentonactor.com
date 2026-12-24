@@ -1,0 +1,9 @@
+<link rel="icon" href="/favicon.png" />
+		<link rel="preload" href="/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+		<link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+		<link rel="stylesheet" href="/style.css" />
+		<script type="module" src="/zoom.js"></script>
+		<script type="module">
+			// Tell screen readers which nav link is this page. The stylesheet highlights it from the body tag.
+			document.querySelector(`.site-nav a[href="${location.pathname}"]`)?.setAttribute("aria-current", "page")
+		</script>

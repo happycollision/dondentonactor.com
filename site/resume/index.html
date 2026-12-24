@@ -1,18 +1,23 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Résumé · Don Denton</title>
 		<meta name="description" content="Don Denton’s acting résumé: stage and screen credits, training, and special skills." />
-		<link rel="icon" href="/favicon.png" />
-		<link rel="preload" href="/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin />
+		<!--begin-include "head.html" --><link rel="icon" href="/favicon.png" />
+		<link rel="preload" href="/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+		<link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 		<link rel="stylesheet" href="/style.css" />
 		<script type="module" src="/zoom.js"></script>
+		<script type="module">
+			// Tell screen readers which nav link is this page. The stylesheet highlights it from the body tag.
+			document.querySelector(`.site-nav a[href="${location.pathname}"]`)?.setAttribute("aria-current", "page")
+		</script>
+<!--end-include-->
 	</head>
-	<body>
-		<a class="skip" href="#main">Skip to content</a>
+	<body data-page="resume">
+		<!--begin-include "header.html" --><a class="skip" href="#main">Skip to content</a>
 		<div class="top-stripe" aria-hidden="true"></div>
 		<header class="site-head">
 			<div class="wrap">
@@ -23,7 +28,7 @@
 				<nav class="site-nav" aria-label="Main">
 					<ul>
 						<li><a href="/reel/">Reel</a></li>
-						<li><a href="/resume/" aria-current="page">Résumé</a></li>
+						<li><a href="/resume/">Résumé</a></li>
 						<li><a href="/pictures/">Photos</a></li>
 						<li><a href="/media/">Video &amp; Audio</a></li>
 						<li><a href="/biography/">Bio</a></li>
@@ -32,6 +37,7 @@
 				</nav>
 			</div>
 		</header>
+<!--end-include-->
 
 		<main id="main">
 			<div class="page-head band flat-top slope-down on-dark no-print resume-head">
@@ -44,7 +50,7 @@
 							<div><dt>Weight</dt><dd>200 lbs</dd></div>
 							<div><dt>Email</dt><dd><a href="mailto:don@dondentonactor.com">don@dondentonactor.com</a></dd></div>
 						</dl>
-						<p><a class="btn btn-light" href="/documents/DonDenton_Headshot_Resume.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg> Headshot &amp; résumé (PDF)</a></p>
+						<p><a class="btn btn-light" href="/documents/DonDenton_Headshot_Resume.pdf" download="DonDenton_Headshot_Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg> Headshot &amp; résumé (PDF)</a></p>
 					</div>
 					<div class="prints">
 						<figure><img src="/img/headshots/current-beard-sm.jpg" width="640" height="800" alt="Headshot of Don Denton with a full beard, smiling" /></figure>
@@ -125,7 +131,7 @@
 			</div>
 		</main>
 
-		<footer class="site-foot band">
+		<!--begin-include "footer.html" --><footer class="site-foot band">
 			<div class="wrap foot">
 				<div>
 					<p class="fname">Don Denton</p>
@@ -143,8 +149,8 @@
 					</ul>
 				</nav>
 				<div>
-					<a class="btn" href="/documents/DonDenton_Headshot_Resume.pdf" download>
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+					<a class="btn" href="/documents/DonDenton_Headshot_Resume.pdf" download="DonDenton_Headshot_Resume.pdf">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
 						Headshot &amp; résumé
 					</a>
 				</div>
@@ -155,5 +161,6 @@
 				</div>
 			</div>
 		</footer>
+<!--end-include-->
 	</body>
 </html>

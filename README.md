@@ -1,71 +1,45 @@
 # DonDentonActor.com
 
-## Hand-built redesign (`site/`)
+The site is plain HTML, CSS, and a little JavaScript in `site/`, with no framework. Netlify publishes `site/`
+exactly as committed: push to `master` and it goes live.
 
-`site/` is a December 2026 redesign in plain HTML, CSS, and a little JavaScript, with no build step. Edit
-the files directly. Every page repeats the same header and footer, so a nav change touches each
-`index.html`. It is not deployed yet: Netlify still builds the SvelteKit app below. To switch, set
-`publish = "site/"` and remove `command` in `netlify.toml`.
+## Editing
 
-- Preview: `bun .agents/serve.js` (set `PORT`), or `amp orb services ensure` in an orb.
-- Add a photo: `scripts/web-image.sh <original> site/img/shows/<Name>` makes 1600px and 800px copies,
-  then copy a `<figure>` in `site/pictures/index.html`.
-- The résumé page prints cleanly from the browser. `site/documents/` holds the PDF the site links to.
+Edit the files in `site/` directly. Each page is `site/<page>/index.html`, and `site/style.css` styles them
+all.
 
-## SvelteKit site (current production)
-
-Ensure Poppler is installed for manipulating PDFs
+The head tags, header, and footer that every page shares live in `partials/`. In the pages they sit between
+`<!--begin-include "…" -->` and `<!--end-include-->` comments, so don't edit them there. Edit the partial,
+then run:
 
 ```
-brew install poppler
+./build.sh
 ```
 
-Update resumé via `npm run updateResume`.
+It copies the partials into every page, and you commit the result. `build.sh` uses `hxincl` from
+html-xml-utils (`brew install html-xml-utils`). hxincl rewrites each page in a normalized form (for example
+`download` becomes `download="…"`), so give attributes explicit values, and keep `<` out of inline
+`<script>` tags.
 
-- dev: `npm run dev`
-- build: `npm run build`
-- format: `npm run format`
-- check: `npm run check`
-- test: `npm run test`
+The home page has its own header (the big name and nav), so it includes only the head and footer. The nav
+highlights the current page from the `data-page` attribute on each page's `<body>`.
 
-This deploys via Netlify, and uses `npm run netlify` to build. That step adds
-image caching to Netlify itself.
+## Photos
 
-# create-svelte
+`scripts/web-image.sh <original> site/img/shows/<Name>` makes a 1600px copy and an 800px `-sm` copy
+(`brew install imagemagick`). Then copy a `<figure>` in `site/pictures/index.html`. Pages show the `-sm`
+copy. On phones, pinch-zooming swaps in the full-size copy (`site/zoom.js`). On desktop, clicking opens a
+slideshow (`site/gallery.js`).
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte).
+## Résumé PDF
 
-## Creating a project
+`site/documents/DonDenton_Headshot_Resume.pdf` is the PDF every download button links to. Replace the file
+to update it. The Résumé page prints cleanly from the browser (two pages, without the site's header and
+photos), which can be the starting point for a new PDF.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Previewing
 
-```bash
-# create a new project in the current directory
-npm create svelte@latest
+Any static file server pointed at `site/` works, such as `python3 -m http.server -d site`. In an Amp orb,
+`amp orb services ensure` runs `.agents/serve.js`, which also serves `404.html` the way Netlify does.
 
-# create a new project in my-app
-npm create svelte@latest my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```bash
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+`archive/` holds older material (email stationery and a work history) that the site does not use.

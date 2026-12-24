@@ -511,7 +511,12 @@ p {
 	color: #fff;
 }
 
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current="page"],
+[data-page="reel"] .site-nav a[href="/reel/"],
+[data-page="resume"] .site-nav a[href="/resume/"],
+[data-page="pictures"] .site-nav a[href="/pictures/"],
+[data-page="media"] .site-nav a[href="/media/"],
+[data-page="biography"] .site-nav a[href="/biography/"] {
 	background: var(--blue-deep);
 	color: #fff;
 	font-weight: 400;
@@ -1622,7 +1627,12 @@ blockquote {
 
 	.site-nav a:hover,
 	.site-nav a:focus-visible,
-	.site-nav a[aria-current="page"] {
+	.site-nav a[aria-current="page"],
+	[data-page="reel"] .site-nav a[href="/reel/"],
+	[data-page="resume"] .site-nav a[href="/resume/"],
+	[data-page="pictures"] .site-nav a[href="/pictures/"],
+	[data-page="media"] .site-nav a[href="/media/"],
+	[data-page="biography"] .site-nav a[href="/biography/"] {
 		padding-left: 8px;
 	}
 }
