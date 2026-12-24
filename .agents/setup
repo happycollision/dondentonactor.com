@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb to run ./build.sh: hxincl for the partials and WeasyPrint for the résumé PDF.
+# On a Mac the same tools come from Homebrew (see README.md).
+set -euo pipefail
+
+# hxincl, plus the text-layout libraries WeasyPrint loads.
+packages="html-xml-utils libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0"
+missing=""
+for package in $packages; do
+	dpkg -s "$package" >/dev/null 2>&1 || missing="$missing $package"
+done
+if [ -n "$missing" ]; then
+	echo "setup: installing$missing"
+	sudo apt-get update -qq
+	# shellcheck disable=SC2086
+	sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq $missing
+fi
+
+export PATH="$HOME/.local/bin:$PATH"
+if ! command -v weasyprint >/dev/null; then
+	echo "setup: installing WeasyPrint"
+	uv tool install --quiet weasyprint
+fi
+
+echo "setup: $(weasyprint --version), hxincl at $(command -v hxincl)"

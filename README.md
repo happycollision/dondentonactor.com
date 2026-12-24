@@ -53,6 +53,7 @@ The résumé has to fit on one page. The script stops with an error when it does
 ## Previewing
 
 Any static file server pointed at `site/` works, such as `python3 -m http.server -d site`. In an Amp orb,
-`amp orb services ensure` runs `.agents/serve.js`, which also serves `404.html` the way Netlify does.
+`amp orb services ensure` runs `.agents/serve.js`, which also serves `404.html` the way Netlify does, and
+`.agents/setup` installs what `build.sh` needs.
 
 `archive/` holds older material (email stationery and a work history) that the site does not use.
