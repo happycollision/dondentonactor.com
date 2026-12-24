@@ -1,5 +1,19 @@
 # DonDentonActor.com
 
+## Hand-built redesign (`site/`)
+
+`site/` is a December 2026 redesign in plain HTML, CSS, and a little JavaScript, with no build step. Edit
+the files directly. Every page repeats the same header and footer, so a nav change touches each
+`index.html`. It is not deployed yet: Netlify still builds the SvelteKit app below. To switch, set
+`publish = "site/"` and remove `command` in `netlify.toml`.
+
+- Preview: `bun .agents/serve.js` (set `PORT`), or `amp orb services ensure` in an orb.
+- Add a photo: `scripts/web-image.sh <original> site/img/shows/<Name>` makes 1600px and 800px copies,
+  then copy a `<figure>` in `site/pictures/index.html`.
+- The résumé page prints cleanly from the browser. `site/documents/` holds the PDF the site links to.
+
+## SvelteKit site (current production)
+
 Ensure Poppler is installed for manipulating PDFs
 
 ```

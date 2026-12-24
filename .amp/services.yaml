@@ -1,0 +1,6 @@
+services:
+  site:
+    command: bun .agents/serve.js
+    portal:
+      title: dondentonactor.com redesign
+      description: The hand-built site in site/, served as Netlify would serve it.
