@@ -1746,13 +1746,17 @@ blockquote {
 }
 
 @media print {
+	/* The Résumé page prints as one page. scripts/resume-pdf.sh makes the PDF from these same rules with
+	   WeasyPrint, which adds pdf/resume.css, so check the PDF after changing them. WeasyPrint knows less CSS
+	   than a browser: for example it has no `display: contents` and no `auto-fit` grid columns. */
 	@page {
 		margin: 0.5in;
 	}
 
 	body {
 		background: #fff;
-		font-size: 10.5pt;
+		font-size: 9.5pt;
+		line-height: 1.4;
 	}
 
 	.top-stripe,
@@ -1775,19 +1779,16 @@ blockquote {
 		padding: 0;
 	}
 
-	.print-head .stats {
+	.print-head,
+	.resume h2.with-note {
 		display: flex;
-		gap: 4px 18px;
-		margin: 6px 0 0;
-		font-size: 10pt;
+		justify-content: space-between;
+		align-items: baseline;
+		white-space: nowrap;
 	}
 
-	.print-head .stats dt::after {
-		content: ":";
-	}
-
-	.print-head .stats dd {
-		margin-right: 10px;
+	.print-head {
+		align-items: flex-end;
 	}
 
 	.resume .print-name {
@@ -1797,24 +1798,110 @@ blockquote {
 		color: var(--blue);
 		font-size: 30pt;
 		font-weight: 500;
+		line-height: 1.1;
 	}
 
-	.resume h2,
-	.resume .print-head + h2 {
-		margin-top: 14pt;
-		font-size: 15pt;
+	/* Email on one line, with voice, height, and weight on the line below it. */
+	.print-head .stats {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 0 14pt;
+		width: 50%;
+		margin: 0 0 4.5pt;
+		font-size: 9.5pt;
+	}
+
+	.print-head .stats div {
+		display: block;
+	}
+
+	.print-head .stats dt,
+	.print-head .stats dd {
+		display: inline;
+	}
+
+	.print-head .stats div:last-child {
+		order: -1;
+		width: 100%;
+		text-align: right;
+	}
+
+	.print-head .stats div:last-child dt {
+		display: none;
+	}
+
+	.print-head .stats dt::after {
+		content: ": ";
+	}
+
+	/* Albert Sans has no prime marks for the height, so the values use the serif. */
+	.print-head .stats dd {
+		font-family: var(--serif);
+	}
+
+	.resume h2 {
+		margin-top: 11pt;
+		padding-bottom: 3pt;
+		border-bottom-width: 1.5pt;
+		font-size: 14pt;
+		line-height: 1.3;
 		break-after: avoid;
+	}
+
+	.resume .print-head + h2 {
+		margin-top: 9pt;
+	}
+
+	.print-note {
+		color: var(--muted);
+		font-family: var(--serif);
+		font-size: 9.5pt;
+		font-weight: 400;
+		letter-spacing: 0;
+	}
+
+	.print-note a {
+		color: var(--blue-deep);
+	}
+
+	.credits {
+		font-size: 9.5pt;
+		line-height: 1.3;
+	}
+
+	.credits td {
+		padding: 2.5pt 8pt 2.5pt 0;
+		border-bottom: 0;
+		white-space: nowrap;
+	}
+
+	.credits tr:first-child td {
+		padding-top: 5pt;
+	}
+
+	.credits td:first-child {
+		width: 18%;
+	}
+
+	.credits td:nth-child(2) {
+		width: 30%;
+	}
+
+	.credits td:nth-child(3) {
+		width: 31%;
+	}
+
+	.resume-cols {
+		grid-template-columns: 1fr 1fr;
+		gap: 0 24pt;
 	}
 
 	.resume-cols section {
 		break-inside: avoid;
 	}
 
-	.credits {
-		font-size: 10pt;
-	}
-
-	.credits td {
-		padding-block: 2pt;
+	.list dt {
+		margin-top: 5pt;
 	}
 }

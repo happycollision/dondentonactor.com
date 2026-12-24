@@ -16,8 +16,8 @@ then run:
 ./build.sh
 ```
 
-It copies the partials into every page, and you commit the result. `build.sh` uses `hxincl` from
-html-xml-utils (`brew install html-xml-utils`). hxincl rewrites each page in a normalized form (for example
+It copies the partials into every page and remakes the résumé PDF (see below), and you commit the result.
+`build.sh` uses `hxincl` from html-xml-utils and WeasyPrint (`brew install html-xml-utils weasyprint`). hxincl rewrites each page in a normalized form (for example
 `download` becomes `download="…"`), so give attributes explicit values, and keep `<` out of inline
 `<script>` tags.
 
@@ -33,9 +33,22 @@ slideshow (`site/gallery.js`).
 
 ## Résumé PDF
 
-`site/documents/DonDenton_Headshot_Resume.pdf` is the PDF every download button links to. Replace the file
-to update it. The Résumé page prints cleanly from the browser (two pages, without the site's header and
-photos), which can be the starting point for a new PDF.
+`site/documents/DonDenton_Headshot_Resume.pdf` is the PDF every download button links to: two 8×10 in pages,
+the headshot and then the résumé. It is made from the Résumé page, so the résumé is edited in one place,
+`site/resume/index.html`. After changing it, run `./build.sh` and commit the PDF along with the page.
+
+`build.sh` makes the PDF by running `scripts/resume-pdf.sh`, which uses WeasyPrint to turn HTML and CSS into
+a PDF without a browser. The same input gives the same file, so `git status` shows the PDF as changed only
+when it really changed. To look at a new PDF before replacing the published one, write a draft instead:
+`scripts/resume-pdf.sh ~/Desktop/draft.pdf`.
+
+The résumé's layout is the `@media print` block at the end of `site/style.css`. Printing the Résumé page
+from a browser uses the same rules and gives the same one-page résumé on letter paper, which is a quick way
+to preview a change. `pdf/resume.css` adds what only the PDF needs: the 8×10 page size and the headshot
+page. `pdf/headshot.jpg` is the full-size photo for that page (the copies in `site/img/headshots/` are too
+small to print), so replace it when the headshot changes.
+
+The résumé has to fit on one page. The script stops with an error when it does not.
 
 ## Previewing
 

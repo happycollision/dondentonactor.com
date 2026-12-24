@@ -1,5 +1,5 @@
 # The site is the plain files in site/, published exactly as committed. Nothing is built here:
-# after editing partials/, run ./build.sh locally and commit the updated pages.
+# after editing partials/ or the résumé, run ./build.sh locally and commit what it changed.
 [build]
   publish = "site/"
   command = "echo 'No build step: publishing site/ as committed.'"

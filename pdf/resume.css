@@ -1,0 +1,24 @@
+/* Rules for the PDF only. scripts/resume-pdf.sh gives this file to WeasyPrint on top of the Résumé page's
+   own print styles (the `@media print` block at the end of site/style.css), which lay out the résumé itself.
+   The PDF is two 8×10 in pages, the size of a printed headshot: the photo, then the résumé.
+   WeasyPrint lets the site's rules win over the ones in this file, so a rule here that changes something
+   site/style.css already sets needs `!important`. */
+
+@page {
+	size: 8in 10in;
+	margin: 0.375in !important;
+}
+
+/* Page 1: the photo fills the whole page. Any photo works; one that is not 4:5 is cropped to fit. */
+@page :first {
+	margin: 0 !important;
+}
+
+body::before {
+	content: "";
+	display: block;
+	break-after: page;
+	width: 8in;
+	height: 10in;
+	background: url(headshot.jpg) center / cover no-repeat;
+}
