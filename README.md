@@ -6,7 +6,8 @@ exactly as committed: push to `master` and it goes live.
 ## Editing
 
 Edit the files in `site/` directly. Each page is `site/<page>/index.html`, and `site/style.css` styles them
-all.
+all. Dark mode follows the visitor's system setting: the `prefers-color-scheme: dark` block near the end of
+`site/style.css` swaps the color variables at the top of the file, so give new colors a variable there.
 
 The head tags, header, and footer that every page shares live in `partials/`. In the pages they sit between
 `<!--begin-include "…" -->` and `<!--end-include-->` comments, so don't edit them there. Edit the partial,
